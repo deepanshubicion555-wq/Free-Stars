@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get Free Telegram Stars</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;color:white;overflow-x:hidden;background:#111;}
+#page{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;padding:20px;text-align:center;opacity:0;animation:fadeIn 0.5s forwards;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+h1{font-size:2em;margin-bottom:20px;transition:transform 0.5s;text-shadow:0 0 10px #fff;}
+h1:hover{transform:scale(1.05);}
+p{font-size:1.1em;margin-bottom:20px;}
+button{padding:15px 25px;font-size:1.1em;border:none;border-radius:10px;background-color:#ffdd59;color:#333;cursor:pointer;display:flex;align-items:center;gap:10px;justify-content:center;transition:all 0.3s ease, transform 0.2s ease;margin-top:10px;width:80%;max-width:300px;position:relative;overflow:hidden;}
+button:hover{background-color:#ffc107;transform:scale(1.08);}
+button:active{transform:scale(0.95);}
+input{padding:15px;font-size:1.1em;border-radius:10px;border:none;width:80%;max-width:300px;margin-bottom:20px;}
+.stars-options{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:20px;position:relative;}
+.star-btn{padding:15px 25px;font-size:1.1em;border:none;border-radius:10px;background-color:#ffdd59;color:#333;cursor:pointer;display:flex;align-items:center;gap:10px;transition:all 0.3s ease, transform 0.2s ease;min-width:120px;position:relative;overflow:hidden;text-shadow:0 0 5px #fff;}
+.star-btn:hover{background-color:#ffc107;transform:scale(1.08);}
+.star-btn:active{transform:scale(0.95);}
+.progress-container{width:80%;max-width:300px;background:#333;border-radius:20px;margin-bottom:20px;height:15px;overflow:hidden;}
+.progress-bar{height:100%;width:0%;background:#ffdd59;border-radius:20px;transition:width 0.5s ease;}
+@media(max-width:400px){h1{font-size:1.5em;}p{font-size:1em;}button,input{font-size:1em;}}
+canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;}
+</style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+<canvas id="sparkle"></canvas>
+<canvas id="trail"></canvas>
+
+<audio id="starSound" src="https://freesound.org/data/previews/341/341695_6241336-lq.mp3"></audio>
+<audio id="doneSound" src="https://freesound.org/data/previews/320/320655_5260874-lq.mp3"></audio>
+
+<div id="page" style="background:linear-gradient(to right,#6a11cb,#2575fc);">
+<div class="progress-container"><div class="progress-bar" id="progress" style="width:0%"></div></div>
+<h1>🌟 Get Free Telegram Stars 🌟</h1>
+<p>Join and get your free stars instantly!</p>
+<button onclick="showUsername()">➡️ Continue</button>
+</div>
+
+<script>
+let username="", selectedStars=0, step=0;
+
+function animatePage(content,bg){
+  const page=document.getElementById('page');
+  page.style.opacity=0;
+  setTimeout(()=>{
+    page.innerHTML=content;
+    page.style.background=bg;
+    page.style.opacity=1;
+  },300);
+}
+
+function updateProgress(){
+  const progress=document.getElementById('progress');
+  if(step===0) progress.style.width="0%";
+  else if(step===1) progress.style.width="25%";
+  else if(step===2) progress.style.width="50%";
+  else if(step===3) progress.style.width="75%";
+  else progress.style.width="100%";
+}
+
+function showUsername(){
+step=1; updateProgress();
+animatePage(`<div class="progress-container"><div class="progress-bar" id="progress" style="width:25%"></div></div>
+<h1>✏️ Enter Your Telegram Username</h1>
+<input type="text" id="usernameInput" placeholder="Telegram Username">
+<button onclick="saveUsername()">✅ Next</button>`,
+"linear-gradient(to right,#ff5f6d,#ffc371)");
+}
+
+function saveUsername(){
+const u=document.getElementById('usernameInput').value.trim();
+if(u===''){alert('Please enter your username!'); return;}
+username=u;
+alert('Username saved: '+username);
+showStars();
+}
+
+function showStars(){
+step=2; updateProgress();
+animatePage(`<div class="progress-container"><div class="progress-bar" id="progress" style="width:50%"></div></div>
+<h1>Select Stars</h1>
+<div class="stars-options">
+<button class="star-btn" id="star15" onclick="selectStars(15,this)">⭐ 15 Stars</button>
+<button class="star-btn" id="star25" onclick="selectStars(25,this)">⭐⭐ 25 Stars</button>
+</div>
+<button onclick="goToTelegram()">Continue</button>`,
+"linear-gradient(to right,#36d1dc,#5b86e5)");
+startSparkle(); startTrail();
+}
+
+function selectStars(s,btn){
+selectedStars=s;
+document.getElementById('starSound').play();
+if(navigator.vibrate){navigator.vibrate(100);}
+triggerTrail(btn);
+alert('You selected '+s+' Stars');
+}
+
+function goToTelegram(){
+if(selectedStars===0){alert('Please select a star amount first!'); return;}
+step=3; updateProgress();
+animatePage(`<div class="progress-container"><div class="progress-bar" id="progress" style="width:75%"></div></div>
+<h1>Join our Telegram Channel</h1>
+<button onclick="joinChannel()">📢 Join Now</button>`,
+"linear-gradient(to right,#11998e,#38ef7d)");
+stopSparkle(); stopTrail();
+}
+
+function joinChannel(){
+window.open('https://t.me/c0mebacker','_blank');
+step=4; updateProgress();
+animatePage(`<div class="progress-container"><div class="progress-bar" id="progress" style="width:100%"></div></div>
+<h1>✅ Done!</h1>
+<p>⭐ Your Telegram Stars Will Be Delivered Within 1-2 Hours!</p>
+<p>Thanks For Joining Channel And Using Our Service!</p>`,
+"linear-gradient(to right,#36d1dc,#5b86e5)");
+document.getElementById('doneSound').play();
+if(navigator.vibrate){navigator.vibrate([200,100,200]);}
+startConfetti();
+}
+
+/* --- Canvas Animations --- */
+const canvas=document.getElementById('confetti'), ctx=canvas.getContext('2d');
+const canvasS=document.getElementById('sparkle'), ctxS=canvasS.getContext('2d');
+const canvasT=document.getElementById('trail'), ctxT=canvasT.getContext('2d');
+let W=canvas.width=window.innerWidth,H=canvas.height=window.innerHeight;
+let S=canvasS.width=window.innerWidth,T=canvasS.height=window.innerHeight;
+let P=canvasT.width=window.innerWidth,Q=canvasT.height=window.innerHeight;
+let confetti=[],sparkles=[],trails=[];
+
+window.addEventListener('resize',()=>{W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;S=canvasS.width=window.innerWidth;T=canvasS.height=window.innerHeight;P=canvasT.width=window.innerWidth;Q=canvasT.height=window.innerHeight;});
+
+/* Confetti */
+function Confetto(){this.x=Math.random()*W; this.y=Math.random()*-H; this.r=Math.random()*6+4; this.d=Math.random()*H; this.color='hsl('+Math.random()*360+',100%,50%)'; this.tilt=Math.random()*10-10; this.tiltAngleInc=Math.random()*0.07+0.05; this.tiltAngle=0;}
+Confetto.prototype.draw=function(){ctx.beginPath();ctx.lineWidth=this.r/2;ctx.strokeStyle=this.color;ctx.moveTo(this.x+this.tilt+this.r/4,this.y);ctx.lineTo(this.x+this.tilt,this.y+this.tilt+this.r/4);ctx.stroke();}
+function initConfetti(){confetti=[];for(let i=0;i<150;i++){confetti.push(new Confetto());}}
+function drawConfetti(){ctx.clearRect(0,0,W,H);for(let i=0;i<confetti.length;i++){let c=confetti[i];c.tiltAngle+=c.tiltAngleInc;c.y+=Math.cos(c.d)+1+c.r/2;c.tilt=Math.sin(c.tiltAngle)*15;c.draw();if(c.y>H){c.x=Math.random()*W;c.y=-10;c.tilt=Math.random()*10-10;}}requestAnimationFrame(drawConfetti);}
+function startConfetti(){initConfetti(); drawConfetti(); setTimeout(()=>{confetti=[];ctx.clearRect(0,0,W,H);},5000);}
+
+/* Sparkle */
+function Sparkle(){this.x=Math.random()*S;this.y=Math.random()*T;this.r=Math.random()*2+1;this.vy=Math.random()*0.5+0.5;this.vx=Math.random()*0.5-0.25;this.alpha=Math.random();}
+Sparkle.prototype.draw=function(){ctxS.beginPath();ctxS.fillStyle='rgba(255,255,255,'+this.alpha+')';ctxS.arc(this.x,this.y,this.r,0,2*Math.PI);ctxS.fill();}
+function initSparkle(){sparkles=[];for(let i=0;i<100;i++){sparkles.push(new Sparkle());}}
+function drawSparkle(){ctxS.clearRect(0,0,S,T);for(let i=0;i<sparkles.length;i++){let sp=sparkles[i];sp.y-=sp.vy;sp.x+=sp.vx;sp.alpha+=Math.random()*0.02-0.01;if(sp.y<0)sp.y=T;if(sp.alpha<0)sp.alpha=0;if(sp.alpha>1)sp.alpha=1;sp.draw();}requestAnimationFrame(drawSparkle);}
+function startSparkle(){initSparkle();drawSparkle();}
+function stopSparkle(){sparkles=[];ctxS.clearRect(0,0,S,T);}
+
+/* Star Trail */
+function Trail(x,y,color){this.x=x;this.y=y;this.r=Math.random()*3+2;this.alpha=1;this.vx=(Math.random()-0.5)*4;this.vy=(Math.random()-1.5)*4;this.color=color;}
+Trail.prototype.draw=function(){ctxT.beginPath();ctxT.fillStyle='rgba('+this.color+', '+this.alpha+')';ctxT.arc(this.x,this.y,this.r,0,2*Math.PI);ctxT.fill();}
+function triggerTrail(btn){
+const rect=btn.getBoundingClientRect();
+let col=[255,255,0]; if(btn.id==='star25') col=[0,255,255];
+for(let i=0;i<25;i++){trails.push(new Trail(rect.left+rect.width/2,rect.top+rect.height/2, col));}
+}
+function drawTrail(){ctxT.clearRect(0,0,P,Q);for(let i=0;i<trails.length;i++){let t=trails[i];t.x+=t.vx;t.y+=t.vy;t.alpha-=0.03;if(t.alpha<=0){trails.splice(i,1);i--;}else t.draw();}requestAnimationFrame(drawTrail);}
+function startTrail(){drawTrail();}
+function stopTrail(){trails=[];ctxT.clearRect(0,0,P,Q);}
+</script>
+
+</body>
+</html>
